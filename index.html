@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CreditLearn – Earn While You Learn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #112040;
+    --blue: #1A4FD6;
+    --blue-light: #2E6AFF;
+    --gold: #F4A90C;
+    --gold-light: #FFD166;
+    --cream: #F8F6F0;
+    --white: #FFFFFF;
+    --gray: #6B7280;
+    --gray-light: #F1F3F7;
+    --text: #1A2332;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 72px;
+    background: rgba(10,22,40,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: all 0.3s;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-icon {
+    width: 36px; height: 36px; background: var(--gold); border-radius: 8px;
+    display: grid; place-items: center; font-weight: 900; color: var(--navy); font-size: 18px;
+  }
+  .nav-logo-text { font-family: 'Playfair Display', serif; color: var(--white); font-size: 20px; font-weight: 700; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; letter-spacing: 0.3px; cursor: pointer; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy); border: none; padding: 10px 24px;
+    border-radius: 6px; font-weight: 600; font-size: 14px; cursor: pointer;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; background: var(--navy);
+    display: flex; align-items: center; padding: 120px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,79,214,0.25), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-bg-circle.c1 { width: 700px; height: 700px; top: -200px; right: -100px; }
+  .hero-bg-circle.c2 { width: 400px; height: 400px; bottom: -100px; left: -50px; background: radial-gradient(circle, rgba(244,169,12,0.12), transparent 70%); }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(244,169,12,0.12); border: 1px solid rgba(244,169,12,0.3);
+    color: var(--gold); padding: 6px 16px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before { content: '●'; font-size: 8px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(38px, 5vw, 64px);
+    line-height: 1.1; color: var(--white); margin-bottom: 24px; font-weight: 900;
+  }
+  .hero-h1 span { color: var(--gold); display: block; }
+  .hero-desc { font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.65); margin-bottom: 40px; max-width: 480px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy); border: none;
+    padding: 14px 32px; border-radius: 7px; font-weight: 700; font-size: 15px;
+    cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,169,12,0.35); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    padding: 14px 32px; border-radius: 7px; font-weight: 600; font-size: 15px;
+    cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-stats { display: flex; gap: 40px; margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); }
+  .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--gold); font-weight: 700; }
+  .hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* Hero right card */
+  .hero-visual { position: relative; }
+  .hero-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 32px; backdrop-filter: blur(16px);
+    animation: floatCard 6s ease-in-out infinite;
+  }
+  @keyframes floatCard { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .hero-card-title { color: rgba(255,255,255,0.5); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+  .hero-flow { display: flex; flex-direction: column; gap: 14px; }
+  .hero-flow-item {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,0.05); border-radius: 10px; padding: 14px 16px;
+  }
+  .hfi-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+  }
+  .hfi-icon.blue { background: rgba(26,79,214,0.3); }
+  .hfi-icon.gold { background: rgba(244,169,12,0.25); }
+  .hfi-icon.green { background: rgba(16,185,129,0.25); }
+  .hfi-text { flex: 1; }
+  .hfi-label { font-size: 13px; color: rgba(255,255,255,0.5); }
+  .hfi-val { font-size: 15px; font-weight: 600; color: var(--white); }
+  .hero-credit-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--gold); color: var(--navy); padding: 14px 20px; border-radius: 14px;
+    font-weight: 700; text-align: center; box-shadow: 0 8px 32px rgba(244,169,12,0.4);
+    animation: floatBadge 4s ease-in-out infinite alternate;
+  }
+  @keyframes floatBadge { 0%{transform:translateY(0) rotate(-2deg)} 100%{transform:translateY(-8px) rotate(2deg)} }
+  .hero-credit-badge .big { font-family: 'Playfair Display', serif; font-size: 26px; display: block; }
+  .hero-credit-badge .small { font-size: 11px; opacity: 0.75; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 5%; }
+  .section-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 46px); font-weight: 700; line-height: 1.15; color: var(--navy); }
+  .section-sub { font-size: 16px; color: var(--gray); line-height: 1.7; margin-top: 16px; max-width: 580px; }
+  .center { text-align: center; }
+  .center .section-sub { margin: 16px auto 0; }
+  .max-w { max-width: 1200px; margin: 0 auto; }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--cream); }
+  .how-tabs { display: flex; gap: 0; background: var(--white); border-radius: 12px; padding: 6px; width: fit-content; margin: 48px auto 60px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); }
+  .how-tab {
+    padding: 12px 32px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 15px;
+    transition: all 0.25s; border: none; background: transparent; font-family: 'DM Sans', sans-serif;
+  }
+  .how-tab.active { background: var(--navy); color: var(--white); }
+  .how-tab:not(.active) { color: var(--gray); }
+  .how-tab:not(.active):hover { color: var(--navy); }
+  .how-panel { display: none; }
+  .how-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .how-steps { display: flex; flex-direction: column; gap: 0; }
+  .how-step { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid rgba(0,0,0,0.07); }
+  .how-step:last-child { border-bottom: none; }
+  .how-step-num {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--white);
+    display: grid; place-items: center; font-weight: 700; font-size: 16px; flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+  .how-step.gold .how-step-num { background: var(--gold); color: var(--navy); }
+  .how-step-content h4 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .how-step-content p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+  .how-visual {
+    background: var(--navy); border-radius: 20px; padding: 36px; min-height: 380px;
+    display: flex; flex-direction: column; justify-content: center; gap: 20px;
+  }
+  .hw-visual-title { color: rgba(255,255,255,0.4); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .hw-block {
+    background: rgba(255,255,255,0.07); border-radius: 12px; padding: 18px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .hw-block-label { color: rgba(255,255,255,0.6); font-size: 13px; }
+  .hw-block-val { font-weight: 700; color: var(--white); font-size: 18px; }
+  .hw-block-val.gold { color: var(--gold); }
+  .hw-arrow { text-align: center; color: var(--gold); font-size: 22px; }
+
+  /* ── FEATURES ── */
+  #features { background: var(--white); }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 64px; }
+  .feat-card {
+    padding: 36px 32px; border-radius: 16px; border: 1.5px solid rgba(0,0,0,0.08);
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .feat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--gold)); opacity: 0; transition: opacity 0.3s;
+  }
+  .feat-card:hover { border-color: rgba(26,79,214,0.2); box-shadow: 0 12px 40px rgba(10,22,40,0.08); transform: translateY(-4px); }
+  .feat-card:hover::before { opacity: 1; }
+  .feat-icon {
+    width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center;
+    font-size: 22px; margin-bottom: 20px;
+  }
+  .feat-icon.b { background: rgba(26,79,214,0.1); }
+  .feat-icon.g { background: rgba(244,169,12,0.12); }
+  .feat-icon.gr { background: rgba(16,185,129,0.1); }
+  .feat-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--navy); }
+  .feat-card p { font-size: 14px; color: var(--gray); line-height: 1.65; }
+
+  /* ── PRICING ── */
+  #pricing { background: var(--navy); }
+  #pricing .section-title { color: var(--white); }
+  #pricing .section-sub { color: rgba(255,255,255,0.55); }
+  #pricing .section-label { color: var(--gold); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
+  .price-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 36px 32px; transition: all 0.3s; position: relative;
+  }
+  .price-card.featured {
+    background: var(--white); border-color: var(--gold);
+    transform: scale(1.04);
+    box-shadow: 0 20px 60px rgba(244,169,12,0.2);
+  }
+  .price-card.featured .price-name { color: var(--navy); }
+  .price-card.featured .price-amount { color: var(--navy); }
+  .price-card.featured .price-period { color: var(--gray); }
+  .price-card.featured .price-feature { color: var(--text); }
+  .price-card.featured .price-feature::before { color: var(--blue); }
+  .featured-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--navy); padding: 4px 18px;
+    border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap;
+  }
+  .price-name { color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
+  .price-amount { font-family: 'Playfair Display', serif; font-size: 52px; color: var(--white); font-weight: 700; line-height: 1; }
+  .price-amount sup { font-size: 22px; vertical-align: super; }
+  .price-period { color: rgba(255,255,255,0.4); font-size: 14px; margin: 8px 0 28px; display: block; }
+  .price-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 24px 0; }
+  .price-card.featured .price-divider { border-color: rgba(0,0,0,0.1); }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .price-feature { font-size: 14px; color: rgba(255,255,255,0.7); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+  .price-feature::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .price-btn {
+    width: 100%; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 15px;
+    cursor: pointer; transition: all 0.25s; font-family: 'DM Sans', sans-serif; border: none;
+  }
+  .price-btn.outline { background: transparent; color: rgba(255,255,255,0.8); border: 1.5px solid rgba(255,255,255,0.2); }
+  .price-btn.outline:hover { border-color: var(--gold); color: var(--gold); }
+  .price-btn.gold { background: var(--gold); color: var(--navy); }
+  .price-btn.gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,169,12,0.3); }
+  .pricing-note { text-align: center; margin-top: 40px; color: rgba(255,255,255,0.35); font-size: 14px; }
+
+  /* ── CTA ── */
+  #cta { background: var(--cream); }
+  .cta-box {
+    background: var(--navy); border-radius: 24px; padding: 80px 60px;
+    display: flex; justify-content: space-between; align-items: center; gap: 40px;
+    background-image: radial-gradient(circle at 80% 50%, rgba(26,79,214,0.3) 0%, transparent 60%);
+  }
+  .cta-text { max-width: 500px; }
+  .cta-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 42px); color: var(--white); font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+  .cta-text p { color: rgba(255,255,255,0.6); font-size: 16px; line-height: 1.7; }
+  .cta-actions { display: flex; gap: 14px; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+  .cta-input-group { display: flex; gap: 0; background: rgba(255,255,255,0.08); border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); overflow: hidden; }
+  .cta-input { background: transparent; border: none; padding: 14px 20px; color: var(--white); font-size: 14px; font-family: 'DM Sans', sans-serif; outline: none; width: 260px; }
+  .cta-input::placeholder { color: rgba(255,255,255,0.3); }
+  .cta-submit { background: var(--gold); border: none; color: var(--navy); padding: 14px 24px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 14px; transition: background 0.2s; }
+  .cta-submit:hover { background: var(--gold-light); }
+
+  /* ── AUTH PAGES ── */
+  .auth-page {
+    min-height: 100vh; background: var(--navy); display: flex; align-items: center;
+    justify-content: center; padding: 100px 5% 60px;
+  }
+  .auth-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px; padding: 48px 40px; width: 100%; max-width: 460px;
+    backdrop-filter: blur(16px);
+  }
+  .auth-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+  .auth-title { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--white); font-weight: 700; margin-bottom: 8px; }
+  .auth-sub { color: rgba(255,255,255,0.45); font-size: 14px; margin-bottom: 32px; }
+  .role-toggle { display: flex; gap: 0; background: rgba(255,255,255,0.07); border-radius: 10px; padding: 5px; margin-bottom: 28px; }
+  .role-btn {
+    flex: 1; padding: 10px; border-radius: 7px; border: none; background: transparent;
+    color: rgba(255,255,255,0.5); font-weight: 600; font-size: 14px; cursor: pointer;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .role-btn.active { background: var(--gold); color: var(--navy); }
+  .form-group { margin-bottom: 18px; }
+  .form-label { display: block; color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500; margin-bottom: 7px; }
+  .form-input {
+    width: 100%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 9px; padding: 13px 16px; color: var(--white); font-size: 14px;
+    font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: rgba(244,169,12,0.5); }
+  .form-input::placeholder { color: rgba(255,255,255,0.25); }
+  .auth-btn {
+    width: 100%; padding: 14px; background: var(--gold); color: var(--navy); border: none;
+    border-radius: 9px; font-weight: 700; font-size: 15px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; margin-top: 8px; transition: all 0.2s;
+  }
+  .auth-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .auth-switch { text-align: center; margin-top: 20px; color: rgba(255,255,255,0.4); font-size: 14px; }
+  .auth-switch a { color: var(--gold); cursor: pointer; text-decoration: none; font-weight: 600; }
+  .auth-switch a:hover { text-decoration: underline; }
+  .auth-error { background: rgba(248,113,113,0.15); border: 1px solid rgba(248,113,113,0.3); color: #F87171; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; display: none; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); padding: 60px 5% 32px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+  .footer-brand p { color: rgba(255,255,255,0.45); font-size: 14px; line-height: 1.7; margin-top: 14px; max-width: 260px; }
+  .footer-col h4 { color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 20px; text-transform: uppercase; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 14px; transition: color 0.2s; cursor: pointer; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .footer-copy { color: rgba(255,255,255,0.3); font-size: 13px; }
+  .footer-badges { display: flex; gap: 12px; }
+  .footer-badge {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5); padding: 6px 14px; border-radius: 6px; font-size: 12px;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── PAGE SYSTEM ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .how-panel.active { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .price-card.featured { transform: scale(1); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .cta-box { flex-direction: column; padding: 48px 32px; }
+    .cta-actions { align-items: stretch; width: 100%; }
+    .cta-input { width: 100%; }
+    nav .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .auth-card { padding: 32px 24px; }
+  }
+</style>
+  <script type="module" crossorigin src="/assets/index-NfyLNKu9.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-C6G_3qQV.css">
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home'); return false;">
+    <div class="nav-logo-icon">C</div>
+    <span class="nav-logo-text">CreditLearn</span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">Home</a></li>
+    <li><a onclick="showPage('home'); setTimeout(()=>smoothScrollTo('how'),120)">How It Works</a></li>
+    <li><a onclick="showPage('home'); setTimeout(()=>smoothScrollTo('features'),120)">Features</a></li>
+    <li><a onclick="showPage('home'); setTimeout(()=>smoothScrollTo('pricing'),120)">Pricing</a></li>
+    <li><a onclick="showPage('about')">About</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('signup')">Get Started Free</button>
+</nav>
+
+<!-- ══════════════════════════════
+     PAGE: HOME
+══════════════════════════════ -->
+<div class="page active" id="page-home">
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-grid">
+    <div class="hero-left fade-up visible">
+      <div class="hero-badge">Now Live · Student Edition</div>
+      <h1 class="hero-h1">
+        Earn Real Cash
+        <span>While You Learn</span>
+      </h1>
+      <p class="hero-desc">
+        CreditLearn connects students with job givers through a secure credit system. Complete micro-tasks, earn credits, redeem real money — on your schedule.
+      </p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#" onclick="showPage('signup'); return false;">Start Earning Today</a>
+        <a class="btn-outline" href="#" onclick="smoothScrollTo('how'); return false;">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">2K+</div>
+          <div class="hero-stat-label">Active Students</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Job Givers</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">₹12L+</div>
+          <div class="hero-stat-label">Credits Redeemed</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual fade-up visible">
+      <div class="hero-card">
+        <div class="hero-card-title">Live Credit Flow</div>
+        <div class="hero-flow">
+          <div class="hero-flow-item">
+            <div class="hfi-icon blue">🏢</div>
+            <div class="hfi-text">
+              <div class="hfi-label">Job Giver</div>
+              <div class="hfi-val">Posts task + Buys 500 Credits</div>
+            </div>
+          </div>
+          <div style="text-align:center;color:rgba(255,255,255,0.2);font-size:22px;padding:4px 0;">↓</div>
+          <div class="hero-flow-item">
+            <div class="hfi-icon gold">🪙</div>
+            <div class="hfi-text">
+              <div class="hfi-label">Platform</div>
+              <div class="hfi-val">Credit escrow secured</div>
+            </div>
+          </div>
+          <div style="text-align:center;color:rgba(255,255,255,0.2);font-size:22px;padding:4px 0;">↓</div>
+          <div class="hero-flow-item">
+            <div class="hfi-icon green">🎓</div>
+            <div class="hfi-text">
+              <div class="hfi-label">Student</div>
+              <div class="hfi-val">Completes task → Earns Credits</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-credit-badge">
+        <span class="big">₹250</span>
+        <span class="small">= 500 Credits Redeemed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how">
+  <div class="max-w">
+    <div class="center fade-up">
+      <div class="section-label">The Process</div>
+      <h2 class="section-title">How CreditLearn Works</h2>
+      <p class="section-sub">Two roles. One platform. A transparent credit system that keeps everyone safe and rewarded.</p>
+    </div>
+    <div class="how-tabs">
+      <button class="how-tab active" onclick="switchTab('giver')">🏢 Job Giver</button>
+      <button class="how-tab" onclick="switchTab('student')">🎓 Student</button>
+    </div>
+    <!-- Job Giver Panel -->
+    <div class="how-panel active" id="tab-giver">
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-step-num">1</div>
+          <div class="how-step-content">
+            <h4>Create an Account</h4>
+            <p>Sign up as a Job Giver. Verify your identity and set up your company or personal profile in minutes.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">2</div>
+          <div class="how-step-content">
+            <h4>Purchase Credits</h4>
+            <p>Buy credit packs with real money. Credits are used to fund your tasks and pay student workers transparently.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">3</div>
+          <div class="how-step-content">
+            <h4>Post Your Tasks</h4>
+            <p>Describe the micro-task, set a credit value, and specify your requirements. Tasks go live instantly.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">4</div>
+          <div class="how-step-content">
+            <h4>Review &amp; Approve</h4>
+            <p>Review submissions. Approve quality work and credits are automatically transferred to the student.</p>
+          </div>
+        </div>
+      </div>
+      <div class="how-visual">
+        <div class="hw-visual-title">Job Giver Dashboard Preview</div>
+        <div class="hw-block">
+          <div><div class="hw-block-label">Credits Balance</div><div class="hw-block-val gold">1,200 Cr</div></div>
+          <div style="color:rgba(255,255,255,0.3)">→</div>
+        </div>
+        <div class="hw-arrow">↓ Post Task</div>
+        <div class="hw-block">
+          <div><div class="hw-block-label">Active Tasks</div><div class="hw-block-val">4 Tasks Live</div></div>
+          <div style="background:rgba(16,185,129,0.2);color:#10B981;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;">LIVE</div>
+        </div>
+        <div class="hw-arrow">↓ On Approval</div>
+        <div class="hw-block">
+          <div><div class="hw-block-label">Credits Paid Out</div><div class="hw-block-val">350 Cr Paid</div></div>
+          <div style="color:rgba(255,255,255,0.3)">✓</div>
+        </div>
+      </div>
+    </div>
+    <!-- Student Panel -->
+    <div class="how-panel" id="tab-student">
+      <div class="how-steps">
+        <div class="how-step gold">
+          <div class="how-step-num">1</div>
+          <div class="how-step-content">
+            <h4>Register as a Student</h4>
+            <p>Create your student profile, add your skills, and verify your college ID to get started.</p>
+          </div>
+        </div>
+        <div class="how-step gold">
+          <div class="how-step-num">2</div>
+          <div class="how-step-content">
+            <h4>Browse Available Tasks</h4>
+            <p>Explore tasks that match your skills — data entry, writing, design, social media, and more.</p>
+          </div>
+        </div>
+        <div class="how-step gold">
+          <div class="how-step-num">3</div>
+          <div class="how-step-content">
+            <h4>Complete &amp; Submit</h4>
+            <p>Accept a task, complete it at your own pace, and submit your work for review.</p>
+          </div>
+        </div>
+        <div class="how-step gold">
+          <div class="how-step-num">4</div>
+          <div class="how-step-content">
+            <h4>Earn Credits → Redeem Cash</h4>
+            <p>Credits land in your wallet instantly on approval. Redeem them as real cash via UPI or bank transfer.</p>
+          </div>
+        </div>
+      </div>
+      <div class="how-visual">
+        <div class="hw-visual-title">Student Wallet Preview</div>
+        <div class="hw-block">
+          <div><div class="hw-block-label">Credits Earned Today</div><div class="hw-block-val gold">+120 Cr</div></div>
+          <div style="color:rgba(16,185,129,0.8)">▲</div>
+        </div>
+        <div class="hw-arrow">↓ Total Balance</div>
+        <div class="hw-block">
+          <div><div class="hw-block-label">Wallet Balance</div><div class="hw-block-val">850 Credits</div></div>
+          <div style="color:rgba(255,255,255,0.3)">🪙</div>
+        </div>
+        <div class="hw-arrow">↓ Redeem</div>
+        <div class="hw-block">
+          <div><div class="hw-block-label">Cash Value</div><div class="hw-block-val gold">₹425</div></div>
+          <div style="background:rgba(244,169,12,0.25);color:var(--gold);padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;">REDEEM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section id="features">
+  <div class="max-w">
+    <div class="center fade-up">
+      <div class="section-label">Why CreditLearn</div>
+      <h2 class="section-title">Everything You Need to Earn Smart</h2>
+      <p class="section-sub">Built for students, trusted by job givers — every feature designed with fairness and transparency in mind.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card fade-up">
+        <div class="feat-icon b">🔒</div>
+        <h3>Credit Escrow System</h3>
+        <p>Credits are locked in escrow when a task is posted. Students are guaranteed payment on approval — no payment disputes, ever.</p>
+      </div>
+      <div class="feat-card fade-up">
+        <div class="feat-icon g">⚡</div>
+        <h3>Instant Credit Transfer</h3>
+        <p>Once a job giver approves work, credits transfer to the student wallet instantly. No waiting, no delays.</p>
+      </div>
+      <div class="feat-card fade-up">
+        <div class="feat-icon gr">💰</div>
+        <h3>Easy Cash Redemption</h3>
+        <p>Redeem your credits as real cash directly to your UPI ID or bank account. Minimum redemption of 200 credits (₹100).</p>
+      </div>
+      <div class="feat-card fade-up">
+        <div class="feat-icon b">📋</div>
+        <h3>Flexible Micro-Tasks</h3>
+        <p>Tasks ranging from 30 minutes to a few hours. Work on your own schedule between lectures — no fixed hours required.</p>
+      </div>
+      <div class="feat-card fade-up">
+        <div class="feat-icon g">⭐</div>
+        <h3>Rating &amp; Reviews</h3>
+        <p>Both students and job givers are rated. Higher-rated students get access to premium tasks with more credits.</p>
+      </div>
+      <div class="feat-card fade-up">
+        <div class="feat-icon gr">🛡️</div>
+        <h3>Student Verified Platform</h3>
+        <p>All student accounts are verified via college ID. Job givers can trust that their tasks are handled by real, accountable students.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section id="pricing">
+  <div class="max-w">
+    <div class="center fade-up">
+      <div class="section-label">Credit Packs</div>
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <p class="section-sub">Buy credits once, use them for tasks. Students always earn for free — job givers only pay for what they use.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card fade-up">
+        <div class="price-name">Starter Pack</div>
+        <div class="price-amount"><sup>₹</sup>199</div>
+        <span class="price-period">one-time purchase</span>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li class="price-feature">500 Credits included</li>
+          <li class="price-feature">Post up to 5 tasks</li>
+          <li class="price-feature">Basic task categories</li>
+          <li class="price-feature">Standard support</li>
+          <li class="price-feature">30-day validity</li>
+        </ul>
+        <button class="price-btn outline" onclick="showPage('signup')">Get Started</button>
+      </div>
+      <div class="price-card featured fade-up">
+        <div class="featured-badge">Most Popular</div>
+        <div class="price-name" style="color:var(--blue)">Pro Pack</div>
+        <div class="price-amount"><sup>₹</sup>499</div>
+        <span class="price-period">one-time purchase</span>
+        <hr class="price-divider" style="border-color:rgba(0,0,0,0.1)">
+        <ul class="price-features">
+          <li class="price-feature">1,500 Credits included</li>
+          <li class="price-feature">Post unlimited tasks</li>
+          <li class="price-feature">All task categories</li>
+          <li class="price-feature">Priority student matching</li>
+          <li class="price-feature">60-day validity</li>
+          <li class="price-feature">Dedicated support</li>
+        </ul>
+        <button class="price-btn gold" onclick="showPage('signup')">Buy Pro Pack</button>
+      </div>
+      <div class="price-card fade-up">
+        <div class="price-name">Enterprise Pack</div>
+        <div class="price-amount"><sup>₹</sup>999</div>
+        <span class="price-period">one-time purchase</span>
+        <hr class="price-divider">
+        <ul class="price-features">
+          <li class="price-feature">4,000 Credits included</li>
+          <li class="price-feature">Bulk task posting</li>
+          <li class="price-feature">All task categories</li>
+          <li class="price-feature">Top-rated students only</li>
+          <li class="price-feature">90-day validity</li>
+          <li class="price-feature">Dedicated account manager</li>
+        </ul>
+        <button class="price-btn outline" onclick="showPage('signup')">Contact Sales</button>
+      </div>
+    </div>
+    <p class="pricing-note">🎓 Students always earn for free · 1 Credit = ₹0.50 · Minimum redemption: 200 Credits</p>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section id="cta">
+  <div class="max-w fade-up">
+    <div class="cta-box">
+      <div class="cta-text">
+        <h2>Ready to Start Earning Pocket Money?</h2>
+        <p>Join thousands of students who are already earning on their own schedule. Sign up free in under 2 minutes.</p>
+      </div>
+      <div class="cta-actions">
+        <div class="cta-input-group">
+          <input type="email" class="cta-input" placeholder="Enter your college email" id="cta-email">
+          <button class="cta-submit" onclick="showPage('signup')">Join Free →</button>
+        </div>
+        <p style="color:rgba(255,255,255,0.35);font-size:12px;text-align:right;">No credit card required. Free for students forever.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- end page-home -->
+
+
+<!-- ══════════════════════════════
+     PAGE: ABOUT
+══════════════════════════════ -->
+<div class="page" id="page-about">
+<div style="padding-top:72px;">
+  <section style="background:var(--navy);padding:100px 5% 80px;">
+    <div class="max-w">
+      <div class="section-label" style="color:var(--gold)">Our Story</div>
+      <h1 class="section-title" style="color:var(--white);max-width:600px;">Built by Students, For Students</h1>
+      <p class="section-sub" style="color:rgba(255,255,255,0.6);">CreditLearn was born from a simple frustration — why is it so hard for students to earn money without sacrificing their academics?</p>
+    </div>
+  </section>
+  <section style="background:var(--white);">
+    <div class="max-w" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
+      <div>
+        <h2 class="section-title" style="margin-bottom:20px;">The Problem We Solve</h2>
+        <p style="color:var(--gray);font-size:16px;line-height:1.8;margin-bottom:20px;">Millions of college students across India have real skills — writing, designing, data entry, social media — but no safe, flexible way to monetize them.</p>
+        <p style="color:var(--gray);font-size:16px;line-height:1.8;margin-bottom:20px;">At the same time, thousands of small business owners and individuals need short tasks done but can't afford or justify hiring full-time help.</p>
+        <p style="color:var(--gray);font-size:16px;line-height:1.8;">CreditLearn bridges this gap with a transparent credit-based system that protects both sides.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div style="background:var(--cream);border-radius:16px;padding:28px;">
+          <div style="font-size:36px;margin-bottom:10px;">🎓</div>
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;color:var(--navy)">For Students</h3>
+          <p style="color:var(--gray);font-size:14px;line-height:1.65;">Earn pocket money on your own time. No commute, no fixed hours. Just skills and effort.</p>
+        </div>
+        <div style="background:var(--navy);border-radius:16px;padding:28px;">
+          <div style="font-size:36px;margin-bottom:10px;">🏢</div>
+          <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;color:var(--white)">For Job Givers</h3>
+          <p style="color:rgba(255,255,255,0.6);font-size:14px;line-height:1.65;">Get quality micro-tasks done affordably by motivated, verified students.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--cream);">
+    <div class="max-w center">
+      <h2 class="section-title">Our Mission</h2>
+      <p class="section-sub" style="margin:20px auto 48px;">To make student income accessible, fair, and dignified — one credit at a time.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:900px;margin:0 auto;">
+        <div style="background:var(--white);border-radius:16px;padding:32px 24px;">
+          <div style="font-size:40px;margin-bottom:14px;">⚖️</div>
+          <h4 style="font-weight:700;margin-bottom:8px;color:var(--navy)">Fairness</h4>
+          <p style="font-size:13px;color:var(--gray)">Every credit earned is protected by escrow. Students are always paid for approved work.</p>
+        </div>
+        <div style="background:var(--navy);border-radius:16px;padding:32px 24px;">
+          <div style="font-size:40px;margin-bottom:14px;">🔍</div>
+          <h4 style="font-weight:700;margin-bottom:8px;color:var(--white)">Transparency</h4>
+          <p style="font-size:13px;color:rgba(255,255,255,0.6)">Every transaction, every credit, every approval is visible and traceable on the platform.</p>
+        </div>
+        <div style="background:var(--white);border-radius:16px;padding:32px 24px;">
+          <div style="font-size:40px;margin-bottom:14px;">🚀</div>
+          <h4 style="font-weight:700;margin-bottom:8px;color:var(--navy)">Empowerment</h4>
+          <p style="font-size:13px;color:var(--gray)">Skills should be rewarded. CreditLearn helps students build experience and real income.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</div><!-- end page-about -->
+
+
+<!-- ══════════════════════════════
+     PAGE: SIGN UP
+══════════════════════════════ -->
+<div class="page" id="page-signup">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="nav-logo-icon">C</div>
+        <span class="nav-logo-text">CreditLearn</span>
+      </div>
+      <h2 class="auth-title">Create Your Account</h2>
+      <p class="auth-sub">Join free and start earning or posting tasks today.</p>
+
+      <!-- Role Toggle -->
+      <div class="role-toggle">
+        <button class="role-btn active" id="role-student" onclick="setRole('student')">🎓 Student</button>
+        <button class="role-btn" id="role-giver" onclick="setRole('giver')">🏢 Job Giver</button>
+      </div>
+
+      <div id="signup-error" class="auth-error"></div>
+
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" id="signup-name" class="form-input" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="signup-email" class="form-input" placeholder="your@college.edu">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="signup-password" class="form-input" placeholder="Create a password">
+      </div>
+      <div class="form-group" id="student-fields">
+        <label class="form-label">College Name</label>
+        <input type="text" id="signup-college" class="form-input" placeholder="e.g. IIT Bombay">
+      </div>
+
+      <button class="auth-btn" onclick="handleSignup()">Create Account →</button>
+      <div class="auth-switch">Already have an account? <a onclick="showPage('login')">Log in</a></div>
+    </div>
+  </div>
+</div><!-- end page-signup -->
+
+
+<!-- ══════════════════════════════
+     PAGE: LOGIN
+══════════════════════════════ -->
+<div class="page" id="page-login">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="nav-logo-icon">C</div>
+        <span class="nav-logo-text">CreditLearn</span>
+      </div>
+      <h2 class="auth-title">Welcome Back</h2>
+      <p class="auth-sub">Log in to your CreditLearn account.</p>
+
+      <div id="login-error" class="auth-error"></div>
+
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="login-email" class="form-input" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="login-password" class="form-input" placeholder="Your password">
+      </div>
+
+      <button class="auth-btn" onclick="handleLogin()">Log In →</button>
+      <div class="auth-switch">Don't have an account? <a onclick="showPage('signup')">Sign up free</a></div>
+    </div>
+  </div>
+</div><!-- end page-login -->
+
+
+<!-- ══════════════════════════════
+     PAGE: DASHBOARD
+══════════════════════════════ -->
+<div class="page" id="page-dashboard">
+<div style="min-height:100vh;background:#0F172A;padding-top:72px;">
+
+  <div id="dash-topbar" style="background:rgba(15,23,42,0.98);border-bottom:1px solid rgba(255,255,255,0.08);padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:72px;z-index:50;">
+    <div style="color:rgba(255,255,255,0.5);font-size:13px;">Dashboard</div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div id="dash-greeting" style="color:rgba(255,255,255,0.7);font-size:14px;"></div>
+      <div style="width:34px;height:34px;background:var(--gold);border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--navy);font-size:14px;" id="dash-avatar">D</div>
+      <button onclick="handleLogout()" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.6);padding:7px 16px;border-radius:6px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">Log Out</button>
+      <button onclick="showPage('home')" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.6);padding:7px 16px;border-radius:6px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">← Back to Site</button>
+    </div>
+  </div>
+
+  <!-- ── STUDENT DASHBOARD ── -->
+  <div id="dash-student-view" style="display:none;">
+    <div style="padding:40px 5%;max-width:1200px;margin:0 auto;">
+      <div style="background:linear-gradient(135deg,#1A3A6E,#0A1628);border-radius:20px;padding:36px 40px;margin-bottom:32px;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,0.08);">
+        <div>
+          <p style="color:var(--gold);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Welcome Back 👋</p>
+          <h2 id="dash-student-name" style="font-family:'Playfair Display',serif;color:#fff;font-size:28px;font-weight:700;margin-bottom:6px;">Student</h2>
+          <p style="color:rgba(255,255,255,0.5);font-size:14px;">You have 3 tasks available matching your skills</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:4px;">Wallet Balance</div>
+          <div id="student-balance-display" style="font-family:'Playfair Display',serif;color:var(--gold);font-size:48px;font-weight:700;line-height:1;">850</div>
+          <div id="student-cash-display" style="color:rgba(255,255,255,0.4);font-size:13px;">Credits · ≈ ₹425</div>
+          <button onclick="showRedeem()" style="background:var(--gold);color:var(--navy);border:none;padding:9px 20px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;margin-top:12px;font-family:'DM Sans',sans-serif;">Redeem Cash →</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;">
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px 20px;">
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:8px;">Tasks Completed</div>
+          <div style="font-family:'Playfair Display',serif;color:#fff;font-size:30px;font-weight:700;" id="student-completed-count">12</div>
+          <div style="color:#10B981;font-size:12px;margin-top:4px;">+3 this week</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px 20px;">
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:8px;">Total Earned</div>
+          <div id="student-total-earned" style="font-family:'Playfair Display',serif;color:var(--gold);font-size:30px;font-weight:700;">2,400</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-top:4px;">Credits lifetime</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px 20px;">
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:8px;">Cash Redeemed</div>
+          <div id="student-cash-redeemed" style="font-family:'Playfair Display',serif;color:#fff;font-size:30px;font-weight:700;">₹775</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-top:4px;">Total withdrawn</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px 20px;">
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:8px;">Your Rating</div>
+          <div style="font-family:'Playfair Display',serif;color:#fff;font-size:30px;font-weight:700;">4.8 ⭐</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-top:4px;">Top 10% of students</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:24px;">
+        <div>
+          <h3 style="color:#fff;font-size:17px;font-weight:700;margin-bottom:18px;">Available Tasks</h3>
+          <div id="student-tasks-container" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="task-card" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 22px;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(244,169,12,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                <div>
+                  <div style="color:#fff;font-weight:600;font-size:15px;margin-bottom:4px;">Write 5 Product Descriptions</div>
+                  <div style="color:rgba(255,255,255,0.4);font-size:13px;">TechMart India · Posted 2 hrs ago</div>
+                </div>
+                <div style="background:rgba(244,169,12,0.15);color:var(--gold);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;white-space:nowrap;">+150 Cr</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);padding:4px 10px;border-radius:6px;font-size:12px;">Writing</span>
+                <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);padding:4px 10px;border-radius:6px;font-size:12px;">~2 hours</span>
+                <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);padding:4px 10px;border-radius:6px;font-size:12px;">English</span>
+              </div>
+              <button onclick="acceptTask(this,'Write 5 Product Descriptions',150)" style="background:var(--gold);color:var(--navy);border:none;padding:9px 20px;border-radius:7px;font-weight:700;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">Accept Task</button>
+            </div>
+            <div class="task-card" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 22px;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(244,169,12,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                <div>
+                  <div style="color:#fff;font-weight:600;font-size:15px;margin-bottom:4px;">Instagram Post Captions (10 posts)</div>
+                  <div style="color:rgba(255,255,255,0.4);font-size:13px;">Zepto Foods · Posted 5 hrs ago</div>
+                </div>
+                <div style="background:rgba(244,169,12,0.15);color:var(--gold);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;white-space:nowrap;">+200 Cr</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);padding:4px 10px;border-radius:6px;font-size:12px;">Social Media</span>
+                <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);padding:4px 10px;border-radius:6px;font-size:12px;">~3 hours</span>
+              </div>
+              <button onclick="acceptTask(this,'Instagram Captions',200)" style="background:var(--gold);color:var(--navy);border:none;padding:9px 20px;border-radius:7px;font-weight:700;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">Accept Task</button>
+            </div>
+            <div class="task-card" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 22px;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(244,169,12,0.4)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)'">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+                <div>
+                  <div style="color:#fff;font-weight:600;font-size:15px;margin-bottom:4px;">Data Entry — Excel Sheet Cleanup</div>
+                  <div style="color:rgba(255,255,255,0.4);font-size:13px;">StartupHub · Posted 1 day ago</div>
+                </div>
+                <div style="background:rgba(244,169,12,0.15);color:var(--gold);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;white-space:nowrap;">+120 Cr</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+                <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);padding:4px 10px;border-radius:6px;font-size:12px;">Data Entry</span>
+                <span style="background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);padding:4px 10px;border-radius:6px;font-size:12px;">~1.5 hours</span>
+              </div>
+              <button onclick="acceptTask(this,'Data Entry Excel',120)" style="background:var(--gold);color:var(--navy);border:none;padding:9px 20px;border-radius:7px;font-weight:700;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">Accept Task</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div id="redeem-panel" style="display:none;background:rgba(244,169,12,0.1);border:1px solid rgba(244,169,12,0.3);border-radius:14px;padding:22px;">
+            <h4 style="color:var(--gold);font-size:15px;font-weight:700;margin-bottom:16px;">💰 Redeem Credits</h4>
+            <div style="color:rgba(255,255,255,0.5);font-size:13px;margin-bottom:8px;">Enter credits to redeem (min 200)</div>
+            <input type="number" id="redeem-amount" value="200" min="200"
+              style="width:100%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:11px 14px;color:#fff;font-size:15px;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:10px;"
+              oninput="updateRedeemVal(this.value)">
+            <div id="redeem-val" style="color:var(--gold);font-size:20px;font-weight:700;text-align:center;padding:10px;background:rgba(244,169,12,0.1);border-radius:8px;margin-bottom:12px;">= ₹100</div>
+            <button onclick="doRedeem()" style="width:100%;background:var(--gold);color:var(--navy);border:none;padding:11px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;">Redeem to UPI</button>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px;flex:1;">
+            <h4 style="color:#fff;font-size:15px;font-weight:700;margin-bottom:18px;">Recent Activity</h4>
+            <div id="activity-feed" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.06);">
+                <div><div style="color:#fff;font-size:13px;font-weight:500;">Logo Design Task</div><div style="color:rgba(255,255,255,0.35);font-size:12px;">Completed · 2 days ago</div></div>
+                <div style="color:#10B981;font-weight:700;font-size:14px;">+180 Cr</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.06);">
+                <div><div style="color:#fff;font-size:13px;font-weight:500;">Cash Redeemed</div><div style="color:rgba(255,255,255,0.35);font-size:12px;">UPI transfer · 3 days ago</div></div>
+                <div style="color:#F87171;font-weight:700;font-size:14px;">-400 Cr</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.06);">
+                <div><div style="color:#fff;font-size:13px;font-weight:500;">Blog Writing Task</div><div style="color:rgba(255,255,255,0.35);font-size:12px;">Completed · 5 days ago</div></div>
+                <div style="color:#10B981;font-weight:700;font-size:14px;">+300 Cr</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="color:#fff;font-size:13px;font-weight:500;">Data Entry Task</div><div style="color:rgba(255,255,255,0.35);font-size:12px;">Completed · 1 week ago</div></div>
+                <div style="color:#10B981;font-weight:700;font-size:14px;">+120 Cr</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end student view -->
+
+  <!-- ── JOB GIVER DASHBOARD ── -->
+  <div id="dash-giver-view" style="display:none;">
+    <div style="padding:40px 5%;max-width:1200px;margin:0 auto;">
+      <div style="background:linear-gradient(135deg,#1A3A6E,#0A1628);border-radius:20px;padding:36px 40px;margin-bottom:32px;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,0.08);">
+        <div>
+          <p style="color:var(--gold);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Job Giver Dashboard 🏢</p>
+          <h2 id="dash-giver-name" style="font-family:'Playfair Display',serif;color:#fff;font-size:28px;font-weight:700;margin-bottom:6px;">Company</h2>
+          <p style="color:rgba(255,255,255,0.5);font-size:14px;">2 tasks awaiting your review</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:4px;">Credits Balance</div>
+          <div id="giver-balance-display" style="font-family:'Playfair Display',serif;color:var(--gold);font-size:48px;font-weight:700;line-height:1;">1,200</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:13px;">Credits remaining</div>
+          <button onclick="showBuyCredits()" style="background:var(--gold);color:var(--navy);border:none;padding:9px 20px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;margin-top:12px;font-family:'DM Sans',sans-serif;">Buy More Credits</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;">
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px 20px;">
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:8px;">Active Tasks</div>
+          <div style="font-family:'Playfair Display',serif;color:#fff;font-size:30px;font-weight:700;" id="giver-active-tasks">4</div>
+          <div style="color:#10B981;font-size:12px;margin-top:4px;">2 have submissions</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px 20px;">
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:8px;">Tasks Completed</div>
+          <div style="font-family:'Playfair Display',serif;color:var(--gold);font-size:30px;font-weight:700;" id="giver-completed">18</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-top:4px;">This month</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px 20px;">
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:8px;">Credits Spent</div>
+          <div style="font-family:'Playfair Display',serif;color:#fff;font-size:30px;font-weight:700;" id="giver-spent">3,200</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-top:4px;">Total all time</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px 20px;">
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-bottom:8px;">Avg. Rating Given</div>
+          <div style="font-family:'Playfair Display',serif;color:#fff;font-size:30px;font-weight:700;">4.6 ⭐</div>
+          <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-top:4px;">By students</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:24px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <h3 style="color:#fff;font-size:17px;font-weight:700;">Your Active Tasks</h3>
+            <button onclick="showPostTask()" style="background:var(--gold);color:var(--navy);border:none;padding:9px 18px;border-radius:7px;font-weight:700;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">+ Post New Task</button>
+          </div>
+          <div id="giver-tasks-container" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 22px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <div style="color:#fff;font-weight:600;font-size:15px;">Write 5 Product Descriptions</div>
+                <div style="background:rgba(251,191,36,0.15);color:#FBB424;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;">SUBMITTED</div>
+              </div>
+              <div style="color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:14px;">Submitted by: Priya K. · 1 hour ago</div>
+              <div style="display:flex;gap:10px;">
+                <button onclick="approveTask(this,150)" style="background:#10B981;color:#fff;border:none;padding:8px 18px;border-radius:7px;font-weight:600;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">✓ Approve (−150 Cr)</button>
+                <button onclick="rejectTask(this)" style="background:rgba(248,113,113,0.15);color:#F87171;border:1px solid rgba(248,113,113,0.3);padding:8px 18px;border-radius:7px;font-weight:600;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">✗ Reject</button>
+              </div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 22px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <div style="color:#fff;font-weight:600;font-size:15px;">Instagram Post Captions</div>
+                <div style="background:rgba(16,185,129,0.15);color:#10B981;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;">OPEN</div>
+              </div>
+              <div style="color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:14px;">3 students working · Posted 5 hrs ago</div>
+              <div style="background:rgba(255,255,255,0.05);border-radius:6px;height:6px;overflow:hidden;">
+                <div style="background:var(--gold);height:100%;width:40%;border-radius:6px;"></div>
+              </div>
+              <div style="color:rgba(255,255,255,0.35);font-size:12px;margin-top:6px;">In progress</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 22px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+                <div style="color:#fff;font-weight:600;font-size:15px;">Excel Data Cleanup</div>
+                <div style="background:rgba(251,191,36,0.15);color:#FBB424;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;">SUBMITTED</div>
+              </div>
+              <div style="color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:14px;">Submitted by: Rahul M. · 3 hours ago</div>
+              <div style="display:flex;gap:10px;">
+                <button onclick="approveTask(this,120)" style="background:#10B981;color:#fff;border:none;padding:8px 18px;border-radius:7px;font-weight:600;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">✓ Approve (−120 Cr)</button>
+                <button onclick="rejectTask(this)" style="background:rgba(248,113,113,0.15);color:#F87171;border:1px solid rgba(248,113,113,0.3);padding:8px 18px;border-radius:7px;font-weight:600;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;">✗ Reject</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div id="post-task-panel" style="display:none;background:rgba(26,79,214,0.1);border:1px solid rgba(26,79,214,0.3);border-radius:14px;padding:22px;">
+            <h4 style="color:#7BA7FF;font-size:15px;font-weight:700;margin-bottom:16px;">📋 Post a New Task</h4>
+            <input type="text" id="task-title" placeholder="Task title"
+              style="width:100%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:10px 14px;color:#fff;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:10px;">
+            <select id="task-credits" style="width:100%;background:rgba(30,40,60,0.9);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:10px 14px;color:#fff;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:12px;">
+              <option value="100">100 Credits (~1 hr)</option>
+              <option value="200" selected>200 Credits (~2 hrs)</option>
+              <option value="300">300 Credits (~3 hrs)</option>
+              <option value="500">500 Credits (~5 hrs)</option>
+            </select>
+            <button onclick="submitTask()" style="width:100%;background:var(--blue);color:#fff;border:none;padding:11px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;">Post Task</button>
+          </div>
+
+          <div id="buy-credits-panel" style="display:none;background:rgba(244,169,12,0.08);border:1px solid rgba(244,169,12,0.25);border-radius:14px;padding:22px;">
+            <h4 style="color:var(--gold);font-size:15px;font-weight:700;margin-bottom:16px;">🪙 Buy Credits</h4>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+              <button onclick="buyCreditPack(this,199,500)" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#fff;padding:11px 14px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:left;">₹199 → 500 Credits (Starter)</button>
+              <button onclick="buyCreditPack(this,499,1500)" style="background:rgba(244,169,12,0.15);border:1px solid rgba(244,169,12,0.4);color:var(--gold);padding:11px 14px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:left;font-weight:600;">₹499 → 1,500 Credits (Pro ⭐)</button>
+              <button onclick="buyCreditPack(this,999,4000)" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#fff;padding:11px 14px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:left;">₹999 → 4,000 Credits (Enterprise)</button>
+            </div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:22px;flex:1;">
+            <h4 style="color:#fff;font-size:15px;font-weight:700;margin-bottom:18px;">Credit History</h4>
+            <div id="giver-history" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.06);">
+                <div><div style="color:#fff;font-size:13px;font-weight:500;">Pro Pack Purchased</div><div style="color:rgba(255,255,255,0.35);font-size:12px;">3 days ago</div></div>
+                <div style="color:#10B981;font-weight:700;font-size:14px;">+1,500 Cr</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.06);">
+                <div><div style="color:#fff;font-size:13px;font-weight:500;">Task Approved: Blog Post</div><div style="color:rgba(255,255,255,0.35);font-size:12px;">4 days ago</div></div>
+                <div style="color:#F87171;font-weight:700;font-size:14px;">−300 Cr</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="color:#fff;font-size:13px;font-weight:500;">Task Approved: Logo Design</div><div style="color:rgba(255,255,255,0.35);font-size:12px;">5 days ago</div></div>
+                <div style="color:#F87171;font-weight:700;font-size:14px;">−180 Cr</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end giver view -->
+
+</div>
+</div><!-- end page-dashboard -->
+
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" onclick="showPage('home')" style="display:inline-flex;cursor:pointer;">
+        <div class="nav-logo-icon">C</div>
+        <span class="nav-logo-text">CreditLearn</span>
+      </a>
+      <p>The student earning platform that turns your skills and spare time into real pocket money — safely and transparently.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('home');setTimeout(()=>smoothScrollTo('how'),120)">How It Works</a></li>
+        <li><a onclick="showPage('home');setTimeout(()=>smoothScrollTo('features'),120)">Features</a></li>
+        <li><a onclick="showPage('home');setTimeout(()=>smoothScrollTo('pricing'),120)">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">Trust & Safety</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 CreditLearn. All rights reserved.</div>
+    <div class="footer-badges">
+      <div class="footer-badge">🔒 Secure Platform</div>
+      <div class="footer-badge">🎓 Student Verified</div>
+      <div class="footer-badge">🇮🇳 Made in India</div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+let appState = {
+  role: null,
+  name: null,
+  studentBalance: 850,
+  studentTotalEarned: 2400,
+  studentCashRedeemed: 775,
+  studentCompleted: 12,
+  giverBalance: 1200,
+  giverCompleted: 18,
+  giverSpent: 3200
+};
+
+/* ═══════════════════════════════════════
+   PAGE NAVIGATION
+═══════════════════════════════════════ */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + name);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+}
+
+/* ═══════════════════════════════════════
+   SMOOTH SCROLL (renamed to avoid
+   shadowing window.scrollTo)
+═══════════════════════════════════════ */
+function smoothScrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ═══════════════════════════════════════
+   HOW IT WORKS TABS
+═══════════════════════════════════════ */
+function switchTab(role) {
+  document.querySelectorAll('.how-tab').forEach((t, i) => {
+    t.classList.toggle('active', (role === 'giver' && i === 0) || (role === 'student' && i === 1));
+  });
+  document.querySelectorAll('.how-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + role).classList.add('active');
+}
+
+/* ═══════════════════════════════════════
+   SIGNUP ROLE TOGGLE
+═══════════════════════════════════════ */
+function setRole(role) {
+  const sg = document.getElementById('role-student');
+  const gg = document.getElementById('role-giver');
+  const sf = document.getElementById('student-fields');
+  if (role === 'student') {
+    sg.classList.add('active');
+    gg.classList.remove('active');
+    sf.style.display = 'block';
+  } else {
+    gg.classList.add('active');
+    sg.classList.remove('active');
+    sf.style.display = 'none';
+  }
+}
+
+/* ═══════════════════════════════════════
+   SHOW AUTH ERROR
+═══════════════════════════════════════ */
+function showAuthError(pageId, msg) {
+  const el = document.getElementById(pageId + '-error');
+  if (el) { el.textContent = msg; el.style.display = 'block'; }
+}
+function clearAuthError(pageId) {
+  const el = document.getElementById(pageId + '-error');
+  if (el) { el.textContent = ''; el.style.display = 'none'; }
+}
+
+/* ═══════════════════════════════════════
+   SIGNUP HANDLER (single definition)
+═══════════════════════════════════════ */
+async function handleSignup() {
+  clearAuthError('signup');
+
+  const name     = document.getElementById('signup-name').value.trim();
+  const email    = document.getElementById('signup-email').value.trim();
+  const password = document.getElementById('signup-password').value;
+  const college  = document.getElementById('signup-college')
+                     ? document.getElementById('signup-college').value.trim()
+                     : '';
+
+  const roleIsStudent = document.getElementById('role-student').classList.contains('active');
+  const role = roleIsStudent ? 'student' : 'giver';
+
+  if (!name || !email || !password) {
+    showAuthError('signup', 'Please fill in all required fields.');
+    return;
+  }
+  if (password.length < 6) {
+    showAuthError('signup', 'Password must be at least 6 characters.');
+    return;
+  }
+
+  // Try real API; fall back to demo mode gracefully
+  try {
+    const res = await fetch('/api/auth/signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password, role, college })
+    });
+    const data = await res.json();
+    if (!res.ok) { showAuthError('signup', data.message || 'Signup failed.'); return; }
+    localStorage.setItem('cl_token', data.token);
+    appState.name = data.user.name;
+    appState.role = data.user.role;
+  } catch (e) {
+    // No backend — demo mode
+    appState.name = name;
+    appState.role = role;
+  }
+
+  showPage('dashboard');
+  loadDashboard();
+}
+
+/* ═══════════════════════════════════════
+   LOGIN HANDLER (single definition)
+═══════════════════════════════════════ */
+async function handleLogin() {
+  clearAuthError('login');
+
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+
+  if (!email || !password) {
+    showAuthError('login', 'Please enter your email and password.');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) { showAuthError('login', data.message || 'Login failed.'); return; }
+    localStorage.setItem('cl_token', data.token);
+    appState.name = data.user.name;
+    appState.role = data.user.role;
+  } catch (e) {
+    // No backend — demo mode
+    appState.name = email.split('@')[0];
+    appState.role = 'student';
+  }
+
+  showPage('dashboard');
+  loadDashboard();
+}
+
+/* ═══════════════════════════════════════
+   LOGOUT
+═══════════════════════════════════════ */
+function handleLogout() {
+  localStorage.removeItem('cl_token');
+  appState.name = null;
+  appState.role = null;
+  showPage('home');
+}
+
+/* ═══════════════════════════════════════
+   LOAD DASHBOARD (single definition)
+═══════════════════════════════════════ */
+function loadDashboard() {
+  const role = appState.role || 'student';
+  const name = appState.name || 'User';
+
+  // Update topbar
+  document.getElementById('dash-greeting').textContent = 'Hi, ' + name;
+  document.getElementById('dash-avatar').textContent = name.charAt(0).toUpperCase();
+
+  // Show correct view
+  document.getElementById('dash-student-view').style.display = 'none';
+  document.getElementById('dash-giver-view').style.display = 'none';
+
+  if (role === 'student') {
+    document.getElementById('dash-student-view').style.display = 'block';
+    document.getElementById('dash-student-name').textContent = name;
+    updateStudentUI();
+  } else {
+    document.getElementById('dash-giver-view').style.display = 'block';
+    document.getElementById('dash-giver-name').textContent = name;
+    updateGiverUI();
+  }
+}
+
+/* ═══════════════════════════════════════
+   SESSION RESTORE ON PAGE LOAD
+═══════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', function () {
+  const token = localStorage.getItem('cl_token');
+  // If a real backend sets name/role in a cookie or JWT, decode here.
+  // For demo: just check if token exists and restore a demo session.
+  if (token) {
+    // Attempt to stay on dashboard if already there
+    // (in a real app, decode JWT to get name/role)
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+});
+
+/* ═══════════════════════════════════════
+   UI HELPERS — STUDENT
+═══════════════════════════════════════ */
+function updateStudentUI() {
+  document.getElementById('student-balance-display').textContent =
+    appState.studentBalance.toLocaleString('en-IN');
+  document.getElementById('student-cash-display').textContent =
+    'Credits · ≈ ₹' + (appState.studentBalance * 0.5).toLocaleString('en-IN');
+  document.getElementById('student-total-earned').textContent =
+    appState.studentTotalEarned.toLocaleString('en-IN');
+  document.getElementById('student-cash-redeemed').textContent =
+    '₹' + appState.studentCashRedeemed.toLocaleString('en-IN');
+  document.getElementById('student-completed-count').textContent =
+    appState.studentCompleted;
+  // Update redeem max
+  const ri = document.getElementById('redeem-amount');
+  if (ri) { ri.max = appState.studentBalance; }
+}
+
+function showRedeem() {
+  const panel = document.getElementById('redeem-panel');
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+}
+
+function updateRedeemVal(val) {
+  const v = parseInt(val) || 0;
+  document.getElementById('redeem-val').textContent = '= ₹' + (v * 0.5).toFixed(0);
+}
+
+function doRedeem() {
+  const amt = parseInt(document.getElementById('redeem-amount').value) || 0;
+  if (amt < 200) { alert('Minimum redemption is 200 credits.'); return; }
+  if (amt > appState.studentBalance) { alert('Insufficient credits.'); return; }
+  const cash = (amt * 0.5).toFixed(0);
+  appState.studentBalance -= amt;
+  appState.studentCashRedeemed += parseInt(cash);
+  updateStudentUI();
+  addActivityItem('Cash Redeemed', 'UPI transfer · just now', '-' + amt + ' Cr', '#F87171');
+  document.getElementById('redeem-panel').style.display = 'none';
+  alert('₹' + cash + ' will be credited to your UPI within 24 hours!');
+}
+
+function acceptTask(btn, taskName, credits) {
+  const card = btn.closest('.task-card') || btn.parentElement.parentElement;
+  btn.textContent = '✓ Accepted!';
+  btn.style.background = '#10B981';
+  btn.disabled = true;
+  setTimeout(() => {
+    if (card && card.parentElement) card.parentElement.removeChild(card);
+    appState.studentBalance += credits;
+    appState.studentTotalEarned += credits;
+    appState.studentCompleted += 1;
+    updateStudentUI();
+    addActivityItem(taskName, 'Accepted · just now', '+' + credits + ' Cr (pending)', 'rgba(244,169,12,0.8)');
+  }, 600);
+}
+
+function addActivityItem(title, sub, value, color) {
+  const feed = document.getElementById('activity-feed');
+  if (!feed) return;
+  const item = document.createElement('div');
+  item.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.06);';
+  item.innerHTML = `<div><div style="color:#fff;font-size:13px;font-weight:500;">${title}</div><div style="color:rgba(255,255,255,0.35);font-size:12px;">${sub}</div></div><div style="color:${color};font-weight:700;font-size:14px;">${value}</div>`;
+  feed.insertBefore(item, feed.firstChild);
+}
+
+/* ═══════════════════════════════════════
+   UI HELPERS — GIVER
+═══════════════════════════════════════ */
+function updateGiverUI() {
+  document.getElementById('giver-balance-display').textContent =
+    appState.giverBalance.toLocaleString('en-IN');
+  document.getElementById('giver-completed').textContent = appState.giverCompleted;
+  document.getElementById('giver-spent').textContent =
+    appState.giverSpent.toLocaleString('en-IN');
+}
+
+function showPostTask() {
+  const p = document.getElementById('post-task-panel');
+  const b = document.getElementById('buy-credits-panel');
+  b.style.display = 'none';
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+function showBuyCredits() {
+  const p = document.getElementById('post-task-panel');
+  const b = document.getElementById('buy-credits-panel');
+  p.style.display = 'none';
+  b.style.display = b.style.display === 'none' ? 'block' : 'none';
+}
+
+function submitTask() {
+  const title = document.getElementById('task-title').value.trim();
+  const credits = parseInt(document.getElementById('task-credits').value);
+  if (!title) { alert('Please enter a task title.'); return; }
+  if (appState.giverBalance < credits) { alert('Insufficient credits. Please buy more.'); return; }
+  appState.giverBalance -= credits;
+  updateGiverUI();
+  addGiverTask(title, credits);
+  document.getElementById('task-title').value = '';
+  document.getElementById('post-task-panel').style.display = 'none';
+  alert('Task posted successfully! ' + credits + ' credits held in escrow.');
+}
+
+function addGiverTask(title, credits) {
+  const container = document.getElementById('giver-tasks-container');
+  const card = document.createElement('div');
+  card.style.cssText = 'background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px 22px;';
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+      <div style="color:#fff;font-weight:600;font-size:15px;">${title}</div>
+      <div style="background:rgba(16,185,129,0.15);color:#10B981;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;">OPEN</div>
+    </div>
+    <div style="color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:14px;">Credits in escrow: ${credits} Cr · Posted just now</div>
+    <div style="background:rgba(255,255,255,0.05);border-radius:6px;height:6px;"><div style="background:var(--gold);height:100%;width:0%;border-radius:6px;"></div></div>
+    <div style="color:rgba(255,255,255,0.35);font-size:12px;margin-top:6px;">Awaiting submissions</div>
+  `;
+  container.prepend(card);
+}
+
+function approveTask(btn, credits) {
+  const card = btn.closest('[style*="border-radius:14px"]');
+  if (appState.giverBalance < (credits || 0)) {
+    alert('Insufficient credits to approve this task.');
+    return;
+  }
+  btn.textContent = '✓ Approved!';
+  btn.style.background = '#059669';
+  btn.disabled = true;
+  const rejectBtn = btn.nextElementSibling;
+  if (rejectBtn) rejectBtn.disabled = true;
+  appState.giverCompleted += 1;
+  appState.giverSpent += (credits || 0);
+  updateGiverUI();
+  addGiverHistoryItem('Task Approved', 'just now', '−' + (credits || 0) + ' Cr');
+  setTimeout(() => { if (card && card.parentElement) card.parentElement.removeChild(card); }, 1000);
+}
+
+function rejectTask(btn) {
+  const card = btn.closest('[style*="border-radius:14px"]');
+  btn.textContent = '✗ Rejected';
+  btn.disabled = true;
+  const approveBtn = btn.previousElementSibling;
+  if (approveBtn) approveBtn.disabled = true;
+  setTimeout(() => { if (card && card.parentElement) card.parentElement.removeChild(card); }, 800);
+}
+
+function buyCreditPack(btn, price, credits) {
+  appState.giverBalance += credits;
+  appState.giverSpent += 0; // purchase not a spend
+  updateGiverUI();
+  addGiverHistoryItem('Credits Purchased (' + price + '₹)', 'just now', '+' + credits + ' Cr');
+  document.getElementById('buy-credits-panel').style.display = 'none';
+  alert('✓ ' + credits + ' credits added to your account!');
+}
+
+function addGiverHistoryItem(title, time, value) {
+  const hist = document.getElementById('giver-history');
+  if (!hist) return;
+  const isPositive = value.startsWith('+');
+  const color = isPositive ? '#10B981' : '#F87171';
+  const item = document.createElement('div');
+  item.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.06);';
+  item.innerHTML = `<div><div style="color:#fff;font-size:13px;font-weight:500;">${title}</div><div style="color:rgba(255,255,255,0.35);font-size:12px;">${time}</div></div><div style="color:${color};font-weight:700;font-size:14px;">${value}</div>`;
+  hist.insertBefore(item, hist.firstChild);
+}
+</script>
+<body>
+</html>
